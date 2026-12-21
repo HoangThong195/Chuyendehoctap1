@@ -1,0 +1,1088 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HoangThong195 - TOÁN 12 • KNTT • Chuyên đề 1</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- QRCode.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7fb;
+            color: #1e293b;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Print Styles for A4 Worksheet */
+        @media print {
+            body { background: white !important; color: black !important; font-size: 12pt; }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .card-print { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; margin-bottom: 12px !important; }
+            #quizSection { filter: none !important; opacity: 1 !important; pointer-events: auto !important; }
+            #lockOverlay { display: none !important; }
+            header { position: static !important; border-bottom: 2px solid #1e293b !important; margin-bottom: 16px; }
+        }
+        .print-only { display: none; }
+
+        /* Smooth transitions */
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 1. HEADER / THANH CÔNG CỤ ĐẦU TRANG -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo & Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md">
+                    <!-- Inline SVG Dice Icon -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+                        <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+                        <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+                        <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"></circle>
+                        <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"></circle>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="font-extrabold text-lg sm:text-xl text-slate-900 tracking-tight">TOÁN 12 - HoangThong195</h1>
+                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                            KNTT • Chuyên đề 1 (Trang 5 – 22)
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 hidden sm:block">Biến ngẫu nhiên rời rạc, Các số đặc trưng & Phân bố nhị thức</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2 no-print">
+                <button id="soundToggleBtn" onclick="toggleSound()" class="flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition">
+                    <span id="soundIcon">🔊</span>
+                    <span class="hidden md:inline">Âm thanh</span>
+                </button>
+                <button onclick="openQRModal()" class="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition">
+                    <span>📱</span>
+                    <span class="hidden sm:inline">Mã QR Bài Tập</span>
+                </button>
+                <button onclick="printWorksheet()" class="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 transition">
+                    <span>🖨️</span>
+                    <span class="hidden sm:inline">In Phiếu (A4)</span>
+                </button>
+                <button onclick="gradeAll()" class="flex items-center gap-1.5 px-4 py-2 text-sm font-bold rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white shadow-sm transition">
+                    <span>✅</span>
+                    <span>Chấm Điểm</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Print-only Student Info Header -->
+    <div class="print-only max-w-7xl mx-auto px-4 mb-4 border-b pb-3 text-sm">
+        <div class="flex justify-between items-center">
+            <div>
+                <p><strong>Họ và tên học sinh:</strong> <span id="printName">..................................................</span></p>
+                <p><strong>Lớp:</strong> <span id="printClass">...............</span> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>STT:</strong> <span id="printSTT">..........</span></p>
+            </div>
+            <div class="text-right">
+                <p><strong>Điểm số:</strong> <span id="printScore">..... / 100</span></p>
+                <p><strong>Danh hiệu:</strong> <span id="printRank">................................</span></p>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- 2. CỔNG THÔNG TIN HỌC SINH LÀM BÀI -->
+        <section class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <div class="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between">
+                <div class="flex-1 w-full">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center">1</span>
+                        <h2 class="font-bold text-slate-800 text-base uppercase tracking-wide">Thông tin học sinh làm bài</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Họ và tên học sinh <span class="text-rose-500">*</span></label>
+                            <input id="studentName" type="text" placeholder="Ví dụ: Nguyễn Hoàng Thông" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Lớp <span class="text-rose-500">*</span></label>
+                            <input id="studentClass" type="text" placeholder="Ví dụ: 12D4, 12A3, 12N " class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Số thứ tự (STT) <span class="text-rose-500">*</span></label>
+                            <input id="studentSTT" type="text" placeholder="Ví dụ: 01" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm transition">
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-wrap items-center gap-3">
+                        <button id="startBtn" onclick="startQuiz()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm flex items-center gap-2 transition">
+                            <span>🔓</span> Bắt đầu làm bài
+                        </button>
+                        <p id="formError" class="text-xs text-rose-600 font-medium hidden">Vui lòng nhập đầy đủ Họ tên, Lớp và STT trước khi bắt đầu!</p>
+                        <p id="startedBadge" class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg font-semibold hidden">✅ Đã mở khóa bài tập! Chúc em làm bài tốt.</p>
+                    </div>
+                </div>
+
+                <!-- Mini QR Card -->
+                <button onclick="openQRModal()" class="w-full lg:w-auto flex items-center gap-4 p-3.5 rounded-2xl border border-indigo-100 bg-indigo-50/50 hover:bg-indigo-50 transition text-left shrink-0">
+                    <div>
+                        <p class="font-bold text-sm text-indigo-900">Quét QR làm bài</p>
+                        <p class="text-xs text-indigo-600 font-medium">Bấm để phóng to</p>
+                    </div>
+                    <div id="miniQrContainer" class="bg-white p-1.5 rounded-xl border border-indigo-100 shadow-sm w-[68px] h-[68px] flex items-center justify-center"></div>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. BANNER CHỦ ĐỀ & THANH ĐIỂM / HUY HIỆU -->
+        <section class="rounded-3xl bg-gradient-to-br from-indigo-900 via-blue-800 to-purple-800 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div class="max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold tracking-wide mb-3">
+                        CHUYÊN ĐỀ HỌC TẬP TOÁN 12 • KẾT NỐI TRI THỨC (TRANG 5 – 22)
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                        BIẾN NGẪU NHIÊN RỜI RẠC &amp; PHÂN BỐ NHỊ THỨC
+                    </h2>
+                    <p class="mt-3 text-blue-100 text-sm sm:text-base leading-relaxed">
+                        Khám phá bảng phân bố xác suất, kì vọng $E(X)$, phương sai $V(X)$, độ lệch chuẩn $\sigma(X)$, công thức Bernoulli và thực hành mô phỏng xác suất trực quan.
+                    </p>
+                </div>
+
+                <!-- Badge & Score Card -->
+                <div class="bg-white/15 backdrop-blur border border-white/20 rounded-2xl p-4 sm:p-5 flex items-center gap-4 min-w-[240px]">
+                    <div>
+                        <p id="rankTitle" class="text-xs font-bold uppercase tracking-wider text-amber-300">TÂN BINH XÁC SUẤT</p>
+                        <p class="text-2xl sm:text-3xl font-extrabold mt-0.5"><span id="currentScore">0</span> <span class="text-base font-medium text-blue-200">/ 100</span></p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-400 text-amber-950 flex items-center justify-center text-2xl shadow-inner shrink-0">
+                        🏆
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PHÒNG THÍ NGHIỆM XÁC SUẤT TƯƠNG TÁC -->
+        <section class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                        <span class="text-indigo-600">🧪</span> Phòng thí nghiệm xác suất tương tác
+                    </h3>
+                    <p class="text-sm text-slate-500">Mô phỏng phân bố nhị thức $X \sim B(n, p)$: So sánh xác suất lí thuyết và tần suất thực nghiệm.</p>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+                    Tổng số phép thử đã chạy: <strong id="totalTrials" class="text-indigo-600">0</strong>
+                </span>
+            </div>
+
+            <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Controls & Formulas -->
+                <div class="lg:col-span-4 space-y-5">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                <span>Số phép thử $n$:</span>
+                                <span id="paramNVal" class="text-indigo-700 font-bold">10</span>
+                            </div>
+                            <input id="paramN" type="range" min="2" max="20" step="1" value="10" oninput="updateBinomialLab()" class="w-full accent-indigo-600 cursor-pointer">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                <span>Xác suất thành công $p$:</span>
+                                <span id="paramPVal" class="text-indigo-700 font-bold">0.5</span>
+                            </div>
+                            <input id="paramP" type="range" min="0.1" max="0.9" step="0.05" value="0.5" oninput="updateBinomialLab()" class="w-full accent-indigo-600 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Auto-calculated Characteristics -->
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="p-3 rounded-xl bg-blue-50 border border-blue-100">
+                            <p class="text-[11px] font-semibold text-blue-700">$E(X) = np$</p>
+                            <p id="labEX" class="text-base font-extrabold text-blue-900 mt-1">5.00</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-purple-50 border border-purple-100">
+                            <p class="text-[11px] font-semibold text-purple-700">$V(X) = np(1-p)$</p>
+                            <p id="labVX" class="text-base font-extrabold text-purple-900 mt-1">2.50</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                            <p class="text-[11px] font-semibold text-emerald-700">$\sigma(X) = \sqrt{V(X)}$</p>
+                            <p id="labSD" class="text-base font-extrabold text-emerald-900 mt-1">1.58</p>
+                        </div>
+                    </div>
+
+                    <!-- Simulation Buttons -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="runSimulation(100)" class="flex-1 px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+                            ▶ Chạy 100 lần
+                        </button>
+                        <button onclick="runSimulation(1000)" class="flex-1 px-3 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+                            ⏩ Chạy 1000 lần
+                        </button>
+                        <button onclick="resetSimulation()" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                            ↺ Xóa thực nghiệm
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chart.js Canvas -->
+                <div class="lg:col-span-8 bg-slate-900 rounded-2xl p-4 sm:p-5">
+                    <div class="relative h-[260px] sm:h-[300px] w-full">
+                        <canvas id="binomialChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HỆ THỐNG 14 CÂU HỎI TƯƠNG TÁC -->
+        <div class="relative">
+            <!-- Lock Overlay until student info is submitted -->
+            <div id="lockOverlay" class="no-print absolute inset-0 z-20 bg-slate-100/75 backdrop-blur-[2px] rounded-2xl flex items-start justify-center pt-16">
+                <div class="bg-white border border-slate-200 shadow-xl rounded-2xl p-6 text-center max-w-md mx-4">
+                    <div class="text-4xl mb-2">🔒</div>
+                    <h3 class="font-bold text-slate-900 text-lg">Bài tập đang được khóa</h3>
+                    <p class="text-sm text-slate-600 mt-1">Vui lòng nhập đầy đủ <strong>Họ tên, Lớp, STT</strong> ở phía trên và bấm <strong>"Bắt đầu làm bài"</strong> để mở khóa 14 câu hỏi.</p>
+                </div>
+            </div>
+
+            <div id="quizSection" class="space-y-8 opacity-40 pointer-events-none transition duration-300">
+                <!-- PHẦN A -->
+                <section>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-xs uppercase">Phần A</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Trắc nghiệm nhiều lựa chọn (8 câu)</h3>
+                    </div>
+                    <div id="partAContainer" class="space-y-4"></div>
+                </section>
+
+                <!-- PHẦN B -->
+                <section>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-3 py-1 rounded-lg bg-purple-600 text-white font-bold text-xs uppercase">Phần B</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Trắc nghiệm Đúng / Sai (3 câu)</h3>
+                    </div>
+                    <div id="partBContainer" class="space-y-4"></div>
+                </section>
+
+                <!-- PHẦN C -->
+                <section>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs uppercase">Phần C</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Trả lời ngắn / Điền đáp án (3 câu)</h3>
+                    </div>
+                    <div id="partCContainer" class="space-y-4"></div>
+                </section>
+
+                <!-- Bottom Action Bar -->
+                <div class="no-print flex flex-wrap justify-center gap-4 pt-4">
+                    <button onclick="gradeAll()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-base shadow-lg transition">
+                        ✅ Hoàn thành &amp; Chấm điểm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-12 bg-white border-t border-slate-200 py-6 text-center text-xs sm:text-sm text-slate-500">
+        <p class="font-medium text-slate-700">Biên soạn cho học sinh lớp 12 • HoangThong195</p>
+        <p class="mt-1">Nội dung bám sát Chuyên đề học tập Toán 12 - Kết nối tri thức với cuộc sống</p>
+    </footer>
+
+    <!-- MODAL: QR CODE -->
+    <div id="qrModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl fade-in">
+            <h3 class="font-extrabold text-lg text-slate-900">Mã QR Bài Tập</h3>
+            <p class="text-xs text-slate-500 mt-1">Học sinh quét mã bằng camera điện thoại để mở bài tập</p>
+            <div id="largeQrContainer" class="my-5 flex justify-center p-4 bg-white rounded-2xl border border-slate-200 mx-auto w-fit"></div>
+            <p id="currentUrlText" class="text-[11px] text-slate-400 break-all mb-4"></p>
+            <button onclick="closeQRModal()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">
+                Đóng
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: KẾT QUẢ TỔNG KẾT -->
+    <div id="resultModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in">
+            <div class="text-center">
+                <div class="text-5xl mb-2" id="resultEmoji">🎉</div>
+                <h3 class="text-2xl font-extrabold text-slate-900">KẾT QUẢ BÀI LÀM</h3>
+                <p id="resultStudentInfo" class="text-sm text-slate-600 mt-1 font-medium"></p>
+            </div>
+
+            <div class="my-5 grid grid-cols-2 gap-3 text-center">
+                <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100">
+                    <p class="text-xs font-semibold text-indigo-600 uppercase">Tổng điểm</p>
+                    <p id="resultScoreText" class="text-3xl font-extrabold text-indigo-900 mt-1">0 / 100</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100">
+                    <p class="text-xs font-semibold text-amber-700 uppercase">Danh hiệu</p>
+                    <p id="resultRankText" class="text-sm sm:text-base font-extrabold text-amber-900 mt-2">Tân binh xác suất</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-700 mb-5 flex justify-between">
+                <span>Câu/ý đúng: <strong id="resultCorrectCount" class="text-emerald-600">0</strong></span>
+                <span>Chưa đúng/chưa làm: <strong id="resultWrongCount" class="text-rose-600">0</strong></span>
+            </div>
+
+            <div class="space-y-2.5">
+                <button onclick="copyResultCode()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+                    📋 Sao chép mã kết quả (gửi Giáo viên)
+                </button>
+                <p id="copyFeedback" class="text-center text-xs text-emerald-600 font-semibold hidden">Đã sao chép kết quả vào bộ nhớ tạm!</p>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="closeResultModal(); printWorksheet();" class="py-2.5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-sm transition">
+                        🖨️ In phiếu A4
+                    </button>
+                    <button onclick="resetQuiz()" class="py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm transition">
+                        🔄 Làm lại
+                    </button>
+                </div>
+                <button onclick="closeResultModal()" class="w-full py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-700">
+                    Đóng &amp; Xem lại lời giải
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas" class="no-print fixed inset-0 pointer-events-none z-50 hidden"></canvas>
+
+    <script>
+        // ============================================================
+        // 1. STATE & CONFIG
+        // ============================================================
+        let soundEnabled = true;
+        let isStarted = false;
+        let audioCtx = null;
+        let chartInstance = null;
+        let empiricalCounts = [];
+        let totalTrials = 0;
+
+        // Score weights (Total = 100 pts)
+        // Part A: 8 MCQ * 5 pts = 40 pts
+        // Part B: 3 TF * 10 pts (each item 2.5 pts) = 30 pts
+        // Part C: 3 Short Answer * 10 pts = 30 pts
+
+        const quizState = {
+            partA: {}, // qId -> selected index
+            partB: {}, // qId -> {a: bool, b: bool, c: bool, d: bool}
+            partC: {}, // qId -> string value
+            checked: {} // qId -> bool
+        };
+
+        // ============================================================
+        // 2. QUESTION BANK (14 QUESTIONS - BÁM SÁT SGK TOÁN 12 KNTT CĐ1)
+        // ============================================================
+        const partAQuestions = [
+            {
+                id: 'A1',
+                title: 'Câu 1 (Khái niệm biến ngẫu nhiên rời rạc)',
+                text: 'Gieo một xúc xắc cân đối, đồng chất liên tiếp 6 lần. Gọi $X$ là số lần xúc xắc xuất hiện mặt 6 chấm. Tập các giá trị có thể của $X$ là:',
+                options: [
+                    '$\\{1; 2; 3; 4; 5; 6\\}$',
+                    '$\\{0; 1; 2; 3; 4; 5; 6\\}$',
+                    '$\\{0; 1; 2; 3; 4; 5\\}$',
+                    '$\\{1; 6\\}$'
+                ],
+                correct: 1,
+                hint: 'Có thể xảy ra trường hợp cả 6 lần gieo đều không xuất hiện mặt 6 chấm.',
+                solution: 'Trong 6 lần gieo, số lần xuất hiện mặt 6 chấm có thể là 0, 1, 2, 3, 4, 5 hoặc 6. Vậy tập giá trị của $X$ là $\\{0; 1; 2; 3; 4; 5; 6\\}$.'
+            },
+            {
+                id: 'A2',
+                title: 'Câu 2 (Tổng xác suất = 1 • Ví dụ 2 SGK)',
+                text: 'Cho biến ngẫu nhiên rời rạc $X$ có bảng phân bố xác suất: $X \\in \\{1; 2; 3; 4\\}$ với các xác suất tương ứng là $a;\\; a;\\; 3a;\\; 3a$. Giá trị của $a$ là:',
+                options: ['$a = \\frac{1}{4}$', '$a = \\frac{1}{6}$', '$a = \\frac{1}{8}$', '$a = \\frac{1}{10}$'],
+                correct: 2,
+                hint: 'Tổng tất cả các xác suất trong bảng phân bố luôn bằng $1$.',
+                solution: 'Ta có: $a + a + 3a + 3a = 1 \\Leftrightarrow 8a = 1 \\Leftrightarrow a = \\frac{1}{8}$.'
+            },
+            {
+                id: 'A3',
+                title: 'Câu 3 (Xác suất ít nhất/nhiều nhất • Ví dụ 3 SGK)',
+                text: 'Số vụ vi phạm giao thông vào tối thứ Bảy là biến ngẫu nhiên rời rạc $X$ với bảng: $P(X=0)=0,1;\\; P(X=1)=0,2;\\; P(X=2)=0,3;\\; P(X=3)=0,2;\\; P(X=4)=0,15;\\; P(X=5)=0,05$. Xác suất để xảy ra <strong>ít nhất 2 vụ</strong> vi phạm là:',
+                options: ['$0,3$', '$0,4$', '$0,6$', '$0,7$'],
+                correct: 3,
+                hint: 'Dùng biến cố đối: $P(X \\ge 2) = 1 - P(X \\le 1)$.',
+                solution: 'Biến cố đối là "xảy ra nhiều nhất 1 vụ": $P(X \\le 1) = P(X=0) + P(X=1) = 0,1 + 0,2 = 0,3$. Vậy $P(X \\ge 2) = 1 - 0,3 = 0,7$.'
+            },
+            {
+                id: 'A4',
+                title: 'Câu 4 (Kì vọng $E(X)$ • Ví dụ 5 SGK)',
+                text: 'Trong mỗi buổi ông An đi câu cá, số cá câu được $X \\in \\{0; 1; 2; 3; 4\\}$ có xác suất tương ứng là $0,16;\\; 0,18;\\; 0,25;\\; 0,28;\\; 0,13$. Trung bình ông An câu được bao nhiêu con cá mỗi buổi?',
+                options: ['$1,98$', '$2,04$', '$2,15$', '$2,50$'],
+                correct: 1,
+                hint: 'Áp dụng công thức $E(X) = x_1 p_1 + x_2 p_2 + \\dots + x_n p_n$.',
+                solution: '$E(X) = 0\\cdot 0,16 + 1\\cdot 0,18 + 2\\cdot 0,25 + 3\\cdot 0,28 + 4\\cdot 0,13 = 2,04$ (con cá).'
+            },
+            {
+                id: 'A5',
+                title: 'Câu 5 (Phương sai & Độ lệch chuẩn • Ví dụ 7 SGK)',
+                text: 'Cho $X$ có bảng phân bố xác suất: $P(X=0)=0,1;\\; P(X=1)=0,2;\\; P(X=2)=0,3;\\; P(X=3)=0,2;\\; P(X=4)=0,1;\\; P(X=5)=0,1$. Biết $E(X) = 2,3$. Phương sai $V(X)$ là:',
+                options: ['$1,418$', '$2,01$', '$2,30$', '$7,30$'],
+                correct: 1,
+                hint: 'Dùng công thức nhanh: $V(X) = \\sum x_i^2 p_i - [E(X)]^2$.',
+                solution: '$V(X) = 0^2\\cdot 0,1 + 1^2\\cdot 0,2 + 2^2\\cdot 0,3 + 3^2\\cdot 0,2 + 4^2\\cdot 0,1 + 5^2\\cdot 0,1 - 2,3^2 = 7,3 - 5,29 = 2,01$.'
+            },
+            {
+                id: 'A6',
+                title: 'Câu 6 (Công thức Bernoulli • Ví dụ 1 Bài 2 SGK)',
+                text: 'Xác suất thành công khi làm thí nghiệm $T$ là $0,4$. Một nhóm $9$ học sinh độc lập tiến hành thí nghiệm. Xác suất để có <strong>đúng 6</strong> học sinh thành công là:',
+                options: [
+                    '$C_9^6 \\cdot 0,4^6 \\cdot 0,6^3 \\approx 0,0743$',
+                    '$C_9^6 \\cdot 0,4^3 \\cdot 0,6^6 \\approx 0,2508$',
+                    '$0,4^6 \\cdot 0,6^3 \\approx 0,00088$',
+                    '$C_9^3 \\cdot 0,4^3 \\approx 5,376$'
+                ],
+                correct: 0,
+                hint: 'Công thức Bernoulli: $P(E_k) = C_n^k \\cdot p^k (1-p)^{n-k}$ với $n=9, k=6, p=0,4$.',
+                solution: 'Áp dụng công thức Bernoulli: $P(E_6) = C_9^6 \\cdot 0,4^6 \\cdot 0,6^3 = 84 \\cdot 0,4^6 \\cdot 0,6^3 \\approx 0,0743$.'
+            },
+            {
+                id: 'A7',
+                title: 'Câu 7 (Nhận diện phân bố nhị thức)',
+                text: 'Phép thử nào sau đây tạo ra biến ngẫu nhiên $X$ có <strong>phân bố nhị thức</strong>?',
+                options: [
+                    'Rút đồng thời 3 viên bi không hoàn lại từ túi 6 đỏ, 4 xanh; $X$ là số bi xanh.',
+                    'Gieo một xúc xắc cân đối độc lập 18 lần; $X$ là số lần xuất hiện mặt 6 chấm.',
+                    'Gieo xúc xắc đến khi xuất hiện mặt 6 chấm thì dừng; $X$ là số lần gieo.',
+                    'Cả 3 phương án trên đều đúng.'
+                ],
+                correct: 1,
+                hint: 'Phân bố nhị thức yêu cầu số lần lặp $n$ cố định, độc lập và xác suất $p$ không đổi.',
+                solution: 'Chỉ phương án B thỏa mãn: lặp lại độc lập $n=18$ lần với xác suất mỗi lần $p = \\frac{1}{6}$ không đổi, do đó $X \\sim B(18; \\frac{1}{6})$.'
+            },
+            {
+                id: 'A8',
+                title: 'Câu 8 ($E(X)$ và $V(X)$ của phân bố nhị thức)',
+                text: 'Cho biến ngẫu nhiên $X \\sim B\\left(18; \\frac{1}{6}\\right)$. Kì vọng $E(X)$ và phương sai $V(X)$ của $X$ lần lượt là:',
+                options: [
+                    '$E(X) = 3;\\; V(X) = 2,5$',
+                    '$E(X) = 3;\\; V(X) = 3$',
+                    '$E(X) = 2,5;\\; V(X) = 3$',
+                    '$E(X) = 6;\\; V(X) = 5$'
+                ],
+                correct: 0,
+                hint: 'Với $X \\sim B(n, p)$: $E(X) = np$ và $V(X) = np(1-p)$.',
+                solution: '$E(X) = 18 \\cdot \\frac{1}{6} = 3$; $V(X) = 18 \\cdot \\frac{1}{6} \\cdot \\frac{5}{6} = 2,5$.'
+            }
+        ];
+
+        const partBQuestions = [
+            {
+                id: 'B1',
+                title: 'Câu 9 (Đúng / Sai • Bảng phân bố xác suất)',
+                text: 'Cho biến ngẫu nhiên rời rạc $X$ có bảng phân bố xác suất: $X \\in \\{0; 1; 2; 3\\}$ với $P(X=0)=\\frac{1}{6};\\; P(X=1)=\\frac{1}{2};\\; P(X=2)=\\frac{3}{10};\\; P(X=3)=\\frac{1}{30}$ (Ví dụ 4 SGK: rút đồng thời 3 bi từ túi 6 đỏ, 4 xanh). Xét tính Đúng/Sai của các mệnh đề sau:',
+                items: [
+                    { key: 'a', text: 'Tổng tất cả các xác suất trong bảng bằng $1$.', ans: true },
+                    { key: 'b', text: 'Xác suất để lấy được ít nhất 1 viên bi xanh là $\\frac{5}{6}$.', ans: true },
+                    { key: 'c', text: 'Biến ngẫu nhiên $X$ có phân bố nhị thức $B(3; 0,4)$.', ans: false },
+                    { key: 'd', text: 'Kì vọng $E(X) = 1,2$.', ans: true }
+                ],
+                solution: 'a) Đúng: $\\frac{1}{6}+\\frac{1}{2}+\\frac{3}{10}+\\frac{1}{30}=\\frac{5+15+9+1}{30}=1$.<br>b) Đúng: $P(X\\ge 1)=1-P(X=0)=1-\\frac{1}{6}=\\frac{5}{6}$.<br>c) Sai: Rút đồng thời không hoàn lại nên các lần không độc lập.<br>d) Đúng: $E(X)=0\\cdot\\frac{1}{6}+1\\cdot\\frac{1}{2}+2\\cdot\\frac{3}{10}+3\\cdot\\frac{1}{30}=0,5+0,6+0,1=1,2$.'
+            },
+            {
+                id: 'B2',
+                title: 'Câu 10 (Đúng / Sai • Trò chơi tung đồng xu • Ví dụ 3 Bài 2 SGK)',
+                text: 'Minh đứng tại điểm $0$ trên trục số và tung đồng xu cân đối, đồng chất độc lập $8$ lần. Ra mặt ngửa ($N$) tiến $1$ đơn vị; ra mặt sấp ($S$) lùi $1$ đơn vị. Minh thắng nếu di chuyển được ít nhất $4$ đơn vị theo chiều dương. Gọi $X$ là số lần ra mặt ngửa.',
+                items: [
+                    { key: 'a', text: '$X$ là biến ngẫu nhiên có phân bố nhị thức với $n=8$ và $p=0,5$.', ans: true },
+                    { key: 'b', text: 'Sau 8 lần tung, vị trí của Minh trên trục số là $2X - 8$.', ans: true },
+                    { key: 'c', text: 'Minh thắng cuộc khi $X \\ge 5$.', ans: false },
+                    { key: 'd', text: 'Xác suất thắng cuộc của Minh là $\\frac{37}{256}$.', ans: true }
+                ],
+                solution: 'a) Đúng: $X \\sim B(8; 0,5)$.<br>b) Đúng: Số lần sấp là $8-X$, vị trí là $X - (8-X) = 2X-8$.<br>c) Sai: $2X-8 \\ge 4 \\Leftrightarrow X \\ge 6$.<br>d) Đúng: $P(X\\ge 6)=\\frac{C_8^6+C_8^7+C_8^8}{2^8}=\\frac{28+8+1}{256}=\\frac{37}{256}$.'
+            },
+            {
+                id: 'B3',
+                title: 'Câu 11 (Đúng / Sai • Bài toán bóng đèn • Bài 1.10 SGK)',
+                text: 'Trong một lớp học có $6$ bóng đèn hoạt động độc lập. Mỗi bóng có xác suất bị hỏng là $0,25$. Gọi $X$ là số bóng đèn <strong>sáng</strong>.',
+                items: [
+                    { key: 'a', text: '$X \\sim B(6; 0,75)$.', ans: true },
+                    { key: 'b', text: 'Kì vọng $E(X) = 4,5$ bóng.', ans: true },
+                    { key: 'c', text: 'Phương sai $V(X) = 1,5$.', ans: false },
+                    { key: 'd', text: 'Xác suất lớp có ít nhất 1 bóng sáng là $1 - 0,25^6$.', ans: true }
+                ],
+                solution: 'a) Đúng: Xác suất bóng sáng là $p = 1 - 0,25 = 0,75$.<br>b) Đúng: $E(X) = np = 6 \\cdot 0,75 = 4,5$.<br>c) Sai: $V(X) = np(1-p) = 6 \\cdot 0,75 \\cdot 0,25 = 1,125$.<br>d) Đúng: $P(X\\ge 1) = 1 - P(X=0) = 1 - 0,25^6$.'
+            }
+        ];
+
+        const partCQuestions = [
+            {
+                id: 'C1',
+                title: 'Câu 12 (Trả lời ngắn • Tính $a$)',
+                text: 'Cho biến ngẫu nhiên rời rạc $X$ có bảng phân bố xác suất: $P(X=1)=0,2;\\; P(X=2)=a;\\; P(X=3)=2a;\\; P(X=4)=0,2$. Tìm giá trị của $a$.',
+                answer: 0.2,
+                tolerance: 0.001,
+                placeholder: 'Nhập số thập phân (vd: 0.2)',
+                hint: 'Tổng xác suất bằng $1$: $0,2 + a + 2a + 0,2 = 1$.',
+                solution: 'Ta có: $0,4 + 3a = 1 \\Leftrightarrow 3a = 0,6 \\Leftrightarrow a = 0,2$.'
+            },
+            {
+                id: 'C2',
+                title: 'Câu 13 (Trả lời ngắn • Kì vọng bài thi trắc nghiệm)',
+                text: 'Một bài thi trắc nghiệm có $10$ câu hỏi, mỗi câu có $4$ phương án (chỉ 1 đúng). Mỗi câu đúng được $1$ điểm. Bạn An chọn ngẫu nhiên tất cả $10$ câu. Trung bình An được bao nhiêu điểm?',
+                answer: 2.5,
+                tolerance: 0.01,
+                placeholder: 'Nhập số thập phân (vd: 2.5)',
+                hint: 'Số câu đúng $X \\sim B(10; 0,25)$. Tính $E(X) = np$.',
+                solution: '$E(X) = 10 \\cdot \\frac{1}{4} = 2,5$ (điểm).'
+            },
+            {
+                id: 'C3',
+                title: 'Câu 14 (Trả lời ngắn • Độ lệch chuẩn phân bố nhị thức)',
+                text: 'Cho $X \\sim B(100; 0,36)$. Hãy tính độ lệch chuẩn $\\sigma(X)$ của biến ngẫu nhiên $X$.',
+                answer: 4.8,
+                tolerance: 0.01,
+                placeholder: 'Nhập kết quả (vd: 4.8)',
+                hint: '$\\sigma(X) = \\sqrt{np(1-p)}$.',
+                solution: '$V(X) = 100 \\cdot 0,36 \\cdot 0,64 = 23,04 \\Rightarrow \\sigma(X) = \\sqrt{23,04} = 4,8$.'
+            }
+        ];
+
+        // ============================================================
+        // 3. WEB AUDIO API (SOUND EFFECTS)
+        // ============================================================
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now); osc.stop(now + 0.25);
+                } else {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(160, now + 0.18);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now); osc.stop(now + 0.25);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // ============================================================
+        // 4. STUDENT GATE & QR CODE
+        // ============================================================
+        function startQuiz() {
+            const name = document.getElementById('studentName').value.trim();
+            const cls = document.getElementById('studentClass').value.trim();
+            const stt = document.getElementById('studentSTT').value.trim();
+            const err = document.getElementById('formError');
+
+            if (!name || !cls || !stt) {
+                err.classList.remove('hidden');
+                return;
+            }
+            err.classList.add('hidden');
+            isStarted = true;
+
+            document.getElementById('lockOverlay').classList.add('hidden');
+            const qs = document.getElementById('quizSection');
+            qs.classList.remove('opacity-40', 'pointer-events-none');
+            document.getElementById('startedBadge').classList.remove('hidden');
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('startBtn').classList.add('opacity-60', 'cursor-not-allowed');
+
+            // Sync print info
+            document.getElementById('printName').textContent = name;
+            document.getElementById('printClass').textContent = cls;
+            document.getElementById('printSTT').textContent = stt;
+            playTone('correct');
+        }
+
+        function initQRCodes() {
+            const url = window.location.href;
+            document.getElementById('currentUrlText').textContent = url;
+            try {
+                new QRCode(document.getElementById('miniQrContainer'), {
+                    text: url, width: 56, height: 56, colorDark: '#1e1b4b', colorLight: '#ffffff'
+                });
+                new QRCode(document.getElementById('largeQrContainer'), {
+                    text: url, width: 200, height: 200, colorDark: '#1e1b4b', colorLight: '#ffffff'
+                });
+            } catch (e) {}
+        }
+        function openQRModal() { document.getElementById('qrModal').classList.remove('hidden'); }
+        function closeQRModal() { document.getElementById('qrModal').classList.add('hidden'); }
+
+        // ============================================================
+        // 5. BINOMIAL SIMULATION LAB (CHART.JS)
+        // ============================================================
+        function combination(n, k) {
+            if (k < 0 || k > n) return 0;
+            if (k === 0 || k === n) return 1;
+            let res = 1;
+            for (let i = 1; i <= k; i++) res = res * (n - i + 1) / i;
+            return res;
+        }
+
+        function binomialPMF(n, k, p) {
+            return combination(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+        }
+
+        function updateBinomialLab() {
+            const n = parseInt(document.getElementById('paramN').value);
+            const p = parseFloat(document.getElementById('paramP').value);
+            document.getElementById('paramNVal').textContent = n;
+            document.getElementById('paramPVal').textContent = p.toFixed(2);
+
+            const ex = n * p;
+            const vx = n * p * (1 - p);
+            const sd = Math.sqrt(vx);
+            document.getElementById('labEX').textContent = ex.toFixed(2);
+            document.getElementById('labVX').textContent = vx.toFixed(2);
+            document.getElementById('labSD').textContent = sd.toFixed(2);
+
+            // Reset empirical if n changed
+            if (empiricalCounts.length !== n + 1) {
+                empiricalCounts = new Array(n + 1).fill(0);
+                totalTrials = 0;
+                document.getElementById('totalTrials').textContent = '0';
+            }
+            renderBinomialChart(n, p);
+        }
+
+        function runSimulation(trials) {
+            const n = parseInt(document.getElementById('paramN').value);
+            const p = parseFloat(document.getElementById('paramP').value);
+            if (empiricalCounts.length !== n + 1) empiricalCounts = new Array(n + 1).fill(0);
+
+            for (let t = 0; t < trials; t++) {
+                let success = 0;
+                for (let i = 0; i < n; i++) {
+                    if (Math.random() < p) success++;
+                }
+                empiricalCounts[success]++;
+                totalTrials++;
+            }
+            document.getElementById('totalTrials').textContent = totalTrials;
+            renderBinomialChart(n, p);
+        }
+
+        function resetSimulation() {
+            const n = parseInt(document.getElementById('paramN').value);
+            const p = parseFloat(document.getElementById('paramP').value);
+            empiricalCounts = new Array(n + 1).fill(0);
+            totalTrials = 0;
+            document.getElementById('totalTrials').textContent = '0';
+            renderBinomialChart(n, p);
+        }
+
+        function renderBinomialChart(n, p) {
+            const labels = [];
+            const theoretical = [];
+            const empirical = [];
+            for (let k = 0; k <= n; k++) {
+                labels.push(k.toString());
+                theoretical.push(binomialPMF(n, k, p));
+                empirical.push(totalTrials > 0 ? empiricalCounts[k] / totalTrials : 0);
+            }
+
+            const ctx = document.getElementById('binomialChart').getContext('2d');
+            if (chartInstance) chartInstance.destroy();
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Xác suất lí thuyết P(X=k)',
+                            data: theoretical,
+                            backgroundColor: 'rgba(14, 165, 233, 0.75)',
+                            borderColor: 'rgba(56, 189, 248, 1)',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Tần suất thực nghiệm',
+                            data: empirical,
+                            backgroundColor: 'rgba(244, 63, 94, 0.75)',
+                            borderColor: 'rgba(251, 113, 133, 1)',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#e2e8f0', font: { size: 12 } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+                        y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.08)' }, beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // 6. RENDER QUESTIONS
+        // ============================================================
+        function renderAllQuestions() {
+            // Part A
+            const partAEl = document.getElementById('partAContainer');
+            partAEl.innerHTML = partAQuestions.map((q) => `
+                <div class="card-print bg-white rounded-2xl border border-slate-200 shadow-sm p-5" id="card-${q.id}">
+                    <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
+                        <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">${q.title}</span>
+                        <span class="text-xs font-semibold text-slate-400">5 điểm</span>
+                    </div>
+                    <p class="text-sm sm:text-base font-medium text-slate-800 mb-4 leading-relaxed">${q.text}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${q.options.map((opt, idx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer transition">
+                                <input type="radio" name="${q.id}" value="${idx}" onchange="selectPartA('${q.id}', ${idx})" class="w-4 h-4 accent-indigo-600">
+                                <span class="text-sm text-slate-700"><strong>${String.fromCharCode(65+idx)}.</strong> ${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div class="no-print mt-4 flex flex-wrap items-center gap-2">
+                        <button onclick="checkPartA('${q.id}')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">Kiểm tra</button>
+                        <button onclick="toggleHint('${q.id}')" class="px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition">💡 Gợi ý</button>
+                    </div>
+                    <div id="hint-${q.id}" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900"><strong>Gợi ý:</strong> ${q.hint}</div>
+                    <div id="sol-${q.id}" class="hidden mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                </div>
+            `).join('');
+
+            // Part B
+            const partBEl = document.getElementById('partBContainer');
+            partBEl.innerHTML = partBQuestions.map((q) => `
+                <div class="card-print bg-white rounded-2xl border border-slate-200 shadow-sm p-5" id="card-${q.id}">
+                    <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
+                        <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg">${q.title}</span>
+                        <span class="text-xs font-semibold text-slate-400">10 điểm (2.5đ / ý)</span>
+                    </div>
+                    <p class="text-sm sm:text-base font-medium text-slate-800 mb-4 leading-relaxed">${q.text}</p>
+                    <div class="space-y-2.5">
+                        ${q.items.map(it => `
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/60">
+                                <span class="text-sm text-slate-800"><strong>${it.key})</strong> ${it.text}</span>
+                                <div class="flex items-center gap-3 shrink-0">
+                                    <label class="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 cursor-pointer">
+                                        <input type="radio" name="${q.id}_${it.key}" value="true" onchange="selectPartB('${q.id}', '${it.key}', true)" class="accent-emerald-600"> Đúng
+                                    </label>
+                                    <label class="flex items-center gap-1.5 text-xs font-semibold text-rose-700 cursor-pointer">
+                                        <input type="radio" name="${q.id}_${it.key}" value="false" onchange="selectPartB('${q.id}', '${it.key}', false)" class="accent-rose-600"> Sai
+                                    </label>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="no-print mt-4 flex items-center gap-2">
+                        <button onclick="checkPartB('${q.id}')" class="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition">Kiểm tra</button>
+                    </div>
+                    <div id="sol-${q.id}" class="hidden mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                </div>
+            `).join('');
+
+            // Part C
+            const partCEl = document.getElementById('partCContainer');
+            partCEl.innerHTML = partCQuestions.map((q) => `
+                <div class="card-print bg-white rounded-2xl border border-slate-200 shadow-sm p-5" id="card-${q.id}">
+                    <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">${q.title}</span>
+                        <span class="text-xs font-semibold text-slate-400">10 điểm</span>
+                    </div>
+                    <p class="text-sm sm:text-base font-medium text-slate-800 mb-4 leading-relaxed">${q.text}</p>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <input id="input-${q.id}" type="text" placeholder="${q.placeholder}" oninput="quizState.partC['${q.id}'] = this.value" class="px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm w-56">
+                        <button onclick="checkPartC('${q.id}')" class="no-print px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Kiểm tra</button>
+                        <button onclick="toggleHint('${q.id}')" class="no-print px-3 py-2 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition">💡 Gợi ý</button>
+                    </div>
+                    <div id="hint-${q.id}" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900"><strong>Gợi ý:</strong> ${q.hint}</div>
+                    <div id="sol-${q.id}" class="hidden mt-3 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                </div>
+            `).join('');
+
+            refreshMath();
+        }
+
+        function refreshMath() {
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function toggleHint(id) {
+            document.getElementById(`hint-${id}`).classList.toggle('hidden');
+            refreshMath();
+        }
+
+        // ============================================================
+        // 7. GRADING & FEEDBACK
+        // ============================================================
+        function selectPartA(qId, idx) { quizState.partA[qId] = idx; }
+        function selectPartB(qId, key, val) {
+            if (!quizState.partB[qId]) quizState.partB[qId] = {};
+            quizState.partB[qId][key] = val;
+        }
+
+        function checkPartA(qId, silent = false) {
+            const q = partAQuestions.find(x => x.id === qId);
+            const selected = quizState.partA[qId];
+            const solBox = document.getElementById(`sol-${qId}`);
+            const isCorrect = selected === q.correct;
+
+            solBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+            if (isCorrect) {
+                solBox.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-900');
+                solBox.innerHTML = `<strong>✅ Chính xác! (+5đ)</strong><br>${q.solution}`;
+                if (!silent) playTone('correct');
+            } else {
+                solBox.classList.add('bg-rose-50', 'border', 'border-rose-200', 'text-rose-900');
+                solBox.innerHTML = `<strong>❌ Chưa đúng!</strong> Đáp án đúng: <strong>${String.fromCharCode(65+q.correct)}</strong>.<br>${q.solution}`;
+                if (!silent) playTone('wrong');
+            }
+            refreshMath();
+            updateLiveScore();
+            return isCorrect ? 5 : 0;
+        }
+
+        function checkPartB(qId, silent = false) {
+            const q = partBQuestions.find(x => x.id === qId);
+            const ansObj = quizState.partB[qId] || {};
+            let correctCount = 0;
+            q.items.forEach(it => { if (ansObj[it.key] === it.ans) correctCount++; });
+            const pts = correctCount * 2.5;
+
+            const solBox = document.getElementById(`sol-${qId}`);
+            solBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-amber-50', 'border-amber-200', 'text-amber-900');
+            if (correctCount === 4) {
+                solBox.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-900');
+                if (!silent) playTone('correct');
+            } else {
+                solBox.classList.add('bg-amber-50', 'border', 'border-amber-200', 'text-amber-900');
+                if (!silent) playTone('wrong');
+            }
+            solBox.innerHTML = `<strong>Đúng ${correctCount}/4 ý (+${pts}đ)</strong><br>${q.solution}`;
+            refreshMath();
+            updateLiveScore();
+            return pts;
+        }
+
+        function checkPartC(qId, silent = false) {
+            const q = partCQuestions.find(x => x.id === qId);
+            const raw = (quizState.partC[qId] || '').toString().replace(',', '.').trim();
+            const val = parseFloat(raw);
+            const isCorrect = !isNaN(val) && Math.abs(val - q.answer) <= q.tolerance;
+
+            const solBox = document.getElementById(`sol-${qId}`);
+            solBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+            if (isCorrect) {
+                solBox.classList.add('bg-emerald-50', 'border', 'border-emerald-200', 'text-emerald-900');
+                solBox.innerHTML = `<strong>✅ Chính xác! (+10đ)</strong><br>${q.solution}`;
+                if (!silent) playTone('correct');
+            } else {
+                solBox.classList.add('bg-rose-50', 'border', 'border-rose-200', 'text-rose-900');
+                solBox.innerHTML = `<strong>❌ Chưa đúng!</strong> Đáp án: <strong>${q.answer}</strong>.<br>${q.solution}`;
+                if (!silent) playTone('wrong');
+            }
+            refreshMath();
+            updateLiveScore();
+            return isCorrect ? 10 : 0;
+        }
+
+        function getRank(score) {
+            if (score >= 90) return 'CHIẾN THẦN XÁC SUẤT';
+            if (score >= 75) return 'CAO THỦ THỐNG KÊ';
+            if (score >= 50) return 'HỌC VIÊN TIỀM NĂNG';
+            return 'TÂN BINH XÁC SUẤT';
+        }
+
+        function updateLiveScore() {
+            let total = 0;
+            partAQuestions.forEach(q => { if (quizState.partA[q.id] === q.correct) total += 5; });
+            partBQuestions.forEach(q => {
+                const ansObj = quizState.partB[q.id] || {};
+                q.items.forEach(it => { if (ansObj[it.key] === it.ans) total += 2.5; });
+            });
+            partCQuestions.forEach(q => {
+                const raw = (quizState.partC[q.id] || '').toString().replace(',', '.').trim();
+                const val = parseFloat(raw);
+                if (!isNaN(val) && Math.abs(val - q.answer) <= q.tolerance) total += 10;
+            });
+
+            document.getElementById('currentScore').textContent = total;
+            document.getElementById('rankTitle').textContent = getRank(total);
+            document.getElementById('printScore').textContent = `${total} / 100`;
+            document.getElementById('printRank').textContent = getRank(total);
+            return total;
+        }
+
+        function gradeAll() {
+            if (!isStarted) {
+                startQuiz();
+                if (!isStarted) return;
+            }
+            let total = 0;
+            let rightItems = 0;
+            let totalItems = 8 + 12 + 3; // 23 items
+
+            partAQuestions.forEach(q => {
+                const p = checkPartA(q.id, true);
+                total += p;
+                if (p > 0) rightItems++;
+            });
+            partBQuestions.forEach(q => {
+                const p = checkPartB(q.id, true);
+                total += p;
+                rightItems += Math.round(p / 2.5);
+            });
+            partCQuestions.forEach(q => {
+                const p = checkPartC(q.id, true);
+                total += p;
+                if (p > 0) rightItems++;
+            });
+
+            const name = document.getElementById('studentName').value.trim();
+            const cls = document.getElementById('studentClass').value.trim();
+            const stt = document.getElementById('studentSTT').value.trim();
+            const rank = getRank(total);
+
+            document.getElementById('resultStudentInfo').textContent = `${name} • Lớp ${cls} • STT: ${stt}`;
+            document.getElementById('resultScoreText').textContent = `${total} / 100`;
+            document.getElementById('resultRankText').textContent = rank;
+            document.getElementById('resultCorrectCount').textContent = rightItems;
+            document.getElementById('resultWrongCount').textContent = totalItems - rightItems;
+            document.getElementById('resultEmoji').textContent = total >= 80 ? '🏆' : (total >= 50 ? '👍' : '💪');
+
+            document.getElementById('resultModal').classList.remove('hidden');
+            if (total >= 80) {
+                playTone('correct');
+                launchConfetti();
+            }
+        }
+
+        function closeResultModal() { document.getElementById('resultModal').classList.add('hidden'); }
+
+        function copyResultCode() {
+            const name = document.getElementById('studentName').value.trim();
+            const cls = document.getElementById('studentClass').value.trim();
+            const stt = document.getElementById('studentSTT').value.trim();
+            const score = document.getElementById('currentScore').textContent;
+            const text = `[HoangThong195 - Toán 12 CĐ1] HS: ${name} | Lớp: ${cls} | STT: ${stt} | Điểm: ${score}/100`;
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+
+            const fb = document.getElementById('copyFeedback');
+            fb.classList.remove('hidden');
+            setTimeout(() => fb.classList.add('hidden'), 2500);
+        }
+
+        function printWorksheet() {
+            refreshMath();
+            window.print();
+        }
+
+        function resetQuiz() {
+            quizState.partA = {};
+            quizState.partB = {};
+            quizState.partC = {};
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.querySelectorAll('input[id^="input-"]').forEach(i => i.value = '');
+            document.querySelectorAll('[id^="sol-"]').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('[id^="hint-"]').forEach(h => h.classList.add('hidden'));
+            updateLiveScore();
+            closeResultModal();
+        }
+
+        // ============================================================
+        // 8. SIMPLE CONFETTI EFFECT
+        // ============================================================
+        function launchConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.classList.remove('hidden');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const pieces = Array.from({ length: 80 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * -canvas.height,
+                size: Math.random() * 8 + 4,
+                color: ['#4f46e5', '#06b6d4', '#f59e0b', '#10b981', '#ec4899'][Math.floor(Math.random() * 5)],
+                speed: Math.random() * 4 + 2
+            }));
+
+            let frame = 0;
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                    p.y += p.speed;
+                });
+                frame++;
+                if (frame < 120) requestAnimationFrame(draw);
+                else canvas.classList.add('hidden');
+            }
+            draw();
+        }
+
+        // ============================================================
+        // 9. INIT
+        // ============================================================
+        window.onload = function () {
+            initQRCodes();
+            renderAllQuestions();
+            updateBinomialLab();
+            setTimeout(refreshMath, 400);
+        };
+    </script>
+</body>
+</html>
